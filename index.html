@@ -1,870 +1,460 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SPDigiTal — Google Maps & GMB Specialist | Sanjay Paul</title>
-<meta name="description" content="SPDigitalJourney — Bridging Businesses & Google Since 2007. Government-Registered MSME. Google Maps & GMB Specialist. 2000+ businesses served across India.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy: #0a1628;
-    --navy-mid: #112040;
-    --navy-light: #1a3060;
-    --gold: #d4a843;
-    --gold-light: #f0c85a;
-    --gold-pale: #fdf3d8;
-    --white: #ffffff;
-    --off-white: #f8f6f0;
-    --text-muted: #8a9bb5;
-    --text-body: #c8d4e8;
-    --red: #e84545;
-    --green: #2ecc71;
-    --border: rgba(212,168,67,0.2);
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--navy);
-    color: var(--white);
-    overflow-x: hidden;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjay Paul | Immersive Mapping Pioneer & Local Growth Strategist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --accent: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
 
-  /* ─── NAV ─── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1rem 2rem;
-    background: rgba(10,22,40,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .nav-logo-icon {
-    width: 38px; height: 38px; border-radius: 8px;
-    background: var(--gold);
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-weight: 900; font-size: 18px; color: var(--navy);
-  }
-  .nav-logo-text { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; color: var(--white); }
-  .nav-logo-text span { color: var(--gold); }
-  .nav-links { display: flex; align-items: center; gap: 1.5rem; }
-  .nav-links a { color: var(--text-body); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--gold); }
-  .nav-cta {
-    background: var(--gold); color: var(--navy) !important;
-    padding: 0.5rem 1.2rem; border-radius: 6px; font-weight: 600 !important;
-    transition: background 0.2s !important;
-  }
-  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
-  .nav-pay {
-    background: transparent; border: 1px solid var(--gold);
-    color: var(--gold) !important; padding: 0.45rem 1rem; border-radius: 6px;
-    font-weight: 500 !important; transition: all 0.2s !important;
-  }
-  .nav-pay:hover { background: var(--gold); color: var(--navy) !important; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-  /* ─── HERO ─── */
-  .hero {
-    min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    padding: 6rem 2rem 4rem;
-    position: relative;
-    overflow: hidden;
-    text-align: center;
-  }
-  .hero-bg {
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 30%, rgba(212,168,67,0.12) 0%, transparent 65%),
-                radial-gradient(ellipse at 80% 80%, rgba(26,48,96,0.8) 0%, transparent 50%);
-  }
-  .hero-grid {
-    position: absolute; inset: 0; opacity: 0.04;
-    background-image: linear-gradient(var(--gold) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-  .hero-content { position: relative; z-index: 1; max-width: 780px; }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(212,168,67,0.12); border: 1px solid var(--border);
-    padding: 0.4rem 1rem; border-radius: 100px;
-    font-size: 0.78rem; font-weight: 500; color: var(--gold);
-    margin-bottom: 1.5rem; letter-spacing: 0.05em;
-  }
-  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.4rem, 6vw, 4.2rem);
-    font-weight: 900; line-height: 1.1;
-    margin-bottom: 1rem;
-  }
-  .hero h1 em { font-style: normal; color: var(--gold); }
-  .hero-sub {
-    font-size: 1.05rem; color: var(--text-body); line-height: 1.7;
-    margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;
-  }
-  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
-  .btn-primary {
-    background: var(--gold); color: var(--navy);
-    padding: 0.85rem 2rem; border-radius: 8px;
-    font-weight: 700; font-size: 0.95rem; text-decoration: none;
-    transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
-  }
-  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
-  .btn-secondary {
-    background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.25);
-    padding: 0.85rem 2rem; border-radius: 8px;
-    font-weight: 500; font-size: 0.95rem; text-decoration: none;
-    transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
-  }
-  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
-  .hero-stats { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
-  .hero-stat { text-align: center; }
-  .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--gold); }
-  .hero-stat-lbl { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
 
-  /* ─── SECTIONS ─── */
-  section { padding: 5rem 2rem; }
-  .container { max-width: 1080px; margin: 0 auto; }
-  .section-label {
-    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--gold); font-weight: 600; margin-bottom: 0.75rem;
-  }
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700;
-    line-height: 1.2; margin-bottom: 1rem;
-  }
-  .section-title em { font-style: normal; color: var(--gold); }
-  .section-body { color: var(--text-body); line-height: 1.8; font-size: 1rem; }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
 
-  /* ─── ABOUT ─── */
-  #about { background: var(--navy-mid); }
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-  .about-facts { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
-  .fact-item {
-    display: flex; gap: 12px; align-items: flex-start;
-    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-    padding: 1rem 1.2rem; border-radius: 10px;
-  }
-  .fact-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
-  .fact-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 2px; }
-  .fact-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
-  .msme-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(46,204,113,0.1); border: 1px solid rgba(46,204,113,0.3);
-    padding: 0.5rem 1rem; border-radius: 6px;
-    font-size: 0.8rem; color: var(--green); font-weight: 500; margin-top: 1.5rem;
-  }
+        /* Header / Nav */
+        header {
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
 
-  /* ─── SERVICES ─── */
-  #services { background: var(--navy); }
-  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
-  .service-card {
-    background: var(--navy-mid); border: 1px solid var(--border);
-    padding: 1.5rem; border-radius: 12px;
-    transition: all 0.25s;
-  }
-  .service-card:hover { border-color: var(--gold); transform: translateY(-3px); background: var(--navy-light); }
-  .service-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
-  .service-name { font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
-  .service-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
 
-  /* ─── PRICING ─── */
-  #pricing { background: var(--navy-mid); }
-  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
-  .price-card {
-    background: var(--navy); border: 1px solid var(--border);
-    padding: 2rem 1.5rem; border-radius: 14px;
-    position: relative; transition: all 0.25s;
-  }
-  .price-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-  .price-card.featured {
-    border-color: var(--gold); border-width: 2px;
-    background: var(--navy-light);
-  }
-  .price-badge {
-    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-    background: var(--gold); color: var(--navy);
-    font-size: 0.7rem; font-weight: 700; padding: 4px 12px; border-radius: 100px;
-    white-space: nowrap; letter-spacing: 0.05em;
-  }
-  .price-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.25rem; }
-  .price-amount { font-size: 2rem; font-weight: 700; color: var(--gold); margin: 0.75rem 0; }
-  .price-amount span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
-  .price-features { list-style: none; margin: 1rem 0 1.5rem; display: flex; flex-direction: column; gap: 0.55rem; }
-  .price-features li { font-size: 0.83rem; color: var(--text-body); display: flex; gap: 8px; align-items: flex-start; }
-  .price-features li::before { content: "✓"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
-  .price-cta {
-    display: block; text-align: center; text-decoration: none;
-    padding: 0.75rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
-    transition: all 0.2s;
-    background: transparent; border: 1px solid var(--gold); color: var(--gold);
-  }
-  .price-cta:hover { background: var(--gold); color: var(--navy); }
-  .price-card.featured .price-cta { background: var(--gold); color: var(--navy); }
-  .price-card.featured .price-cta:hover { background: var(--gold-light); }
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
-  /* ─── PORTFOLIO ─── */
-  #portfolio { background: var(--navy); }
-  .portfolio-intro { max-width: 600px; margin-bottom: 3rem; }
-  .maps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
-  .map-item { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); position: relative; }
-  .map-item iframe { display: block; width: 100%; height: 280px; border: 0; }
-  .map-label {
-    position: absolute; bottom: 0; left: 0; right: 0;
-    background: linear-gradient(transparent, rgba(10,22,40,0.95));
-    padding: 1.5rem 1rem 0.75rem;
-    font-size: 0.8rem; color: var(--text-muted);
-  }
+        .logo span {
+            color: var(--accent);
+        }
 
-  /* ─── BLOG ─── */
-  #blog { background: var(--navy-mid); }
-  .blog-embed {
-    background: var(--navy); border: 1px solid var(--border);
-    border-radius: 14px; overflow: hidden; margin-top: 2rem;
-  }
-  .blog-header {
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .blog-header-title { font-weight: 600; font-size: 0.95rem; }
-  .blog-link {
-    font-size: 0.8rem; color: var(--gold); text-decoration: none;
-    display: flex; align-items: center; gap: 4px;
-    transition: opacity 0.2s;
-  }
-  .blog-link:hover { opacity: 0.8; }
-  .blog-iframe { width: 100%; height: 600px; border: 0; display: block; }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
 
-  /* ─── TESTIMONIALS ─── */
-  #testimonials { background: var(--navy); }
-  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
-  .testimonial-card {
-    background: var(--navy-mid); border: 1px solid var(--border);
-    padding: 1.75rem; border-radius: 12px;
-  }
-  .stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 1rem; letter-spacing: 2px; }
-  .testimonial-text { font-size: 0.93rem; color: var(--text-body); line-height: 1.75; margin-bottom: 1.25rem; font-style: italic; }
-  .testimonial-author { font-weight: 600; font-size: 0.85rem; }
-  .testimonial-role { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
 
-  /* ─── REACH ─── */
-  #reach { background: var(--navy-mid); }
-  .reach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
-  .reach-card {
-    text-align: center;
-    background: var(--navy); border: 1px solid var(--border);
-    padding: 2rem 1rem; border-radius: 12px;
-  }
-  .reach-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--gold); }
-  .reach-lbl { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0 4rem;
+            text-align: center;
+        }
 
-  /* ─── CONTACT ─── */
-  #contact { background: var(--navy); }
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .contact-info { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
-  .contact-item {
-    display: flex; gap: 12px; align-items: flex-start;
-    padding: 0.9rem 1.1rem;
-    background: var(--navy-mid); border: 1px solid var(--border);
-    border-radius: 10px;
-  }
-  .contact-item-icon { font-size: 1.2rem; flex-shrink: 0; }
-  .contact-item-label { font-size: 0.73rem; color: var(--text-muted); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
-  .contact-item-value { font-size: 0.9rem; font-weight: 500; }
-  .contact-item-value a { color: var(--white); text-decoration: none; }
-  .contact-item-value a:hover { color: var(--gold); }
-  .social-links { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
-  .social-link {
-    display: flex; align-items: center; gap: 7px;
-    padding: 0.5rem 0.9rem; border-radius: 8px;
-    background: var(--navy-mid); border: 1px solid var(--border);
-    font-size: 0.8rem; font-weight: 500; color: var(--text-body);
-    text-decoration: none; transition: all 0.2s;
-  }
-  .social-link:hover { border-color: var(--gold); color: var(--gold); }
-  .cta-box {
-    background: var(--navy-mid); border: 1px solid var(--border);
-    border-radius: 14px; padding: 2rem;
-  }
-  .cta-box h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.75rem; }
-  .cta-box p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem; }
-  .cta-actions { display: flex; flex-direction: column; gap: 0.75rem; }
-  .cta-btn {
-    display: flex; align-items: center; gap: 10px; justify-content: center;
-    padding: 0.9rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
-    text-decoration: none; transition: all 0.2s;
-  }
-  .cta-btn-book { background: var(--gold); color: var(--navy); }
-  .cta-btn-book:hover { background: var(--gold-light); }
-  .cta-btn-wa { background: #25d366; color: var(--white); }
-  .cta-btn-wa:hover { background: #1ebe5b; }
-  .cta-btn-pay { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
-  .cta-btn-pay:hover { background: var(--gold); color: var(--navy); }
+        .badge {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
 
-  /* ─── FOOTER ─── */
-  footer {
-    background: var(--navy-mid);
-    border-top: 1px solid var(--border);
-    padding: 2.5rem 2rem;
-    text-align: center;
-  }
-  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
-  .footer-logo span { color: var(--gold); }
-  .footer-tagline { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem; }
-  .footer-msme { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem; }
-  .footer-copy { font-size: 0.75rem; color: var(--text-muted); }
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
 
-  /* ─── MOBILE ─── */
-  @media (max-width: 768px) {
-    nav { padding: 0.75rem 1rem; }
-    .nav-links { display: none; }
-    .hero { padding: 5rem 1.25rem 3rem; }
-    .hero-stats { gap: 1.5rem; }
-    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .reach-grid { grid-template-columns: 1fr; }
-    section { padding: 3.5rem 1.25rem; }
-  }
-</style>
+        h1 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 4rem 0;
+        }
+
+        .stat-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Section Global */
+        section {
+            padding: 5rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* Timeline / Timeline Elements */
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-item {
+            padding-left: 2.5rem;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% + 1.5rem);
+            background-color: var(--border);
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .time-period {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .time-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .time-desc {
+            color: var(--text-muted);
+        }
+
+        /* System Block */
+        .system-box {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .system-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .system-card h4 {
+            font-size: 1.15rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .system-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Brands Marquee style */
+        .brands-box {
+            text-align: center;
+        }
+
+        .brands-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .brand-tag {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background-color: var(--bg-secondary);
+            text-align: center;
+            padding: 5rem 2rem;
+            border-radius: 16px;
+            margin-bottom: 5rem;
+            border: 1px solid var(--border);
+        }
+
+        .cta-section h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .system-box { padding: 1.5rem; }
+        }
+    </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo">
-    <div class="nav-logo-icon">SP</div>
-    <div class="nav-logo-text">SPDigi<span>Tal</span></div>
-  </a>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#portfolio">Portfolio</a>
-    <a href="#blog">Blog</a>
-    <a href="https://share.google/BpV59kNQNvIsql2vg" target="_blank" class="nav-pay">Google Profile</a>
-    <a href="https://razorpay.me/@SPDigitalJourney" target="_blank" class="nav-pay">💳 Pay Now</a>
-    <a href="https://calendar.app.google/SoNVWrpURBiTUoKz5" target="_blank" class="nav-cta">Book Audit</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-content">
-    <div class="hero-badge">
-      <span class="hero-badge-dot"></span>
-      Govt. Registered MSME · UDYAM-KR-02-0117946
-    </div>
-    <h1>Bridging Businesses &<br><em>Google</em> Since 2007</h1>
-    <p class="hero-sub">SPDigitalJourney is founded by Sanjay Paul — a Google Maps & GMB Specialist and former member of the Google Maps India Division. We help businesses get found, trusted, and chosen on Google.</p>
-    <div class="hero-btns">
-      <a href="https://calendar.app.google/SoNVWrpURBiTUoKz5" target="_blank" class="btn-primary">
-        📅 Book Free Audit
-      </a>
-      <a href="#services" class="btn-secondary">
-        Explore Services ↓
-      </a>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <div class="hero-stat-num">2,000+</div>
-        <div class="hero-stat-lbl">Businesses Served</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">5,000+</div>
-        <div class="hero-stat-lbl">Individuals Trained</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">7+</div>
-        <div class="hero-stat-lbl">States · 100+ Cities</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">15+</div>
-        <div class="hero-stat-lbl">Years in Google Ecosystem</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <div class="about-grid">
-      <div>
-        <div class="section-label">Our Story</div>
-        <h2 class="section-title">Not just a digital <em>agency</em> — an insider.</h2>
-        <p class="section-body">Most businesses are ON Google — but not FOUND on Google. SPDigitalJourney exists to close that gap through clear, documented, expert guidance. Not dependency. <strong style="color:var(--white)">Empowerment.</strong></p>
-        <p class="section-body" style="margin-top:1rem;">Sanjay Paul was part of the Google Maps India Division in Hyderabad during the 2007 Pilot Batch — contributing to digitising India's roads, Street View, and local address infrastructure. Today, that insider knowledge goes directly to businesses across India.</p>
-        <div class="msme-badge">
-          ✅ Government-Registered MSME · Proprietor: Sanjay Paul
+    <!-- Navigation Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Sanjay<span>Paul</span></a>
+                <div class="nav-links">
+                    <a href="#experience">Track Record</a>
+                    <a href="#system">The System</a>
+                    <a href="#brands">Brands</a>
+                    <a href="https://spdigitaljourney.github.io/360-portfolio.html" target="_blank">Live Tours ↗</a>
+                </div>
+            </nav>
         </div>
-      </div>
-      <div class="about-facts">
-        <div class="fact-item">
-          <div class="fact-icon">🗺️</div>
-          <div>
-            <div class="fact-title">Google Maps India — 2007 Pilot Batch</div>
-            <div class="fact-desc">Former member of the Google Maps India Division, Hyderabad. Contributed to digitising India's road & Street View infrastructure.</div>
-          </div>
-        </div>
-        <div class="fact-item">
-          <div class="fact-icon">🏛️</div>
-          <div>
-            <div class="fact-title">Govt. Registered MSME</div>
-            <div class="fact-desc">UDYAM-KR-02-0117946 · Registered under the Ministry of MSME, Government of India.</div>
-          </div>
-        </div>
-        <div class="fact-item">
-          <div class="fact-icon">📍</div>
-          <div>
-            <div class="fact-title">Bengaluru, Karnataka</div>
-            <div class="fact-desc">#155, 1st Cross, Soldevanahalli, Bengaluru – 560107. Serving clients pan-India.</div>
-          </div>
-        </div>
-        <div class="fact-item">
-          <div class="fact-icon">🎯</div>
-          <div>
-            <div class="fact-title">The Mission</div>
-            <div class="fact-desc">Clear, documented expert guidance — not dependency. We empower business owners to own their Google presence.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </header>
 
-<!-- SERVICES -->
-<section id="services">
-  <div class="container">
-    <div class="section-label">What We Offer</div>
-    <h2 class="section-title">Complete Google <em>Ecosystem</em> Services</h2>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon">🔍</div>
-        <div class="service-name">Live GBP Technical Audit</div>
-        <div class="service-desc">30-minute live Google Business Profile audit — see exactly what's hurting your visibility and what to fix.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">⚙️</div>
-        <div class="service-name">Complete GMB Setup & Optimization</div>
-        <div class="service-desc">Full setup, category optimisation, attributes, service areas, and ongoing management of your Google Business Profile.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🗺️</div>
-        <div class="service-name">Google Maps Issue Resolution</div>
-        <div class="service-desc">Fast-track resolution of duplicate listings, incorrect pins, suspensions, ownership transfers, and map edits.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">📸</div>
-        <div class="service-name">360° Street View Photography</div>
-        <div class="service-desc">Professional 360° photography and publishing directly to Google Maps. Your business on Street View — forever.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">💬</div>
-        <div class="service-name">Review & Trust Management</div>
-        <div class="service-desc">Setup review request flows, respond to reviews, report fake reviews, and build your star rating systematically.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">📊</div>
-        <div class="service-name">Local SEO & Ranking Reports</div>
-        <div class="service-desc">Local search ranking setup, keyword mapping, AI-search readiness, and monthly performance reports.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">📱</div>
-        <div class="service-name">WhatsApp Business + Digital Catalogue</div>
-        <div class="service-desc">WhatsApp Business setup with product/service catalogue, linked to your Google Profile for maximum discovery.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🎓</div>
-        <div class="service-name">Training & Workshops</div>
-        <div class="service-desc">Workshops for businesses, students, and agencies on Google Business Profile, Local SEO, and digital presence.</div>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🌐</div>
-        <div class="service-name">Free Website + Google Map + Social Links</div>
-        <div class="service-desc">A clean, fast website with your Google Map embedded and all social links — included with select packages.</div>
-      </div>
-      <div class="service-card" style="border-color:rgba(212,168,67,0.4);">
-        <div class="service-icon">💻</div>
-        <div class="service-name">Website Creation</div>
-        <div class="service-desc">Professional, mobile-ready websites for local businesses — fast, SEO-friendly, and linked to your Google profile. <strong style="color:var(--gold)">Starting ₹3,000</strong></div>
-      </div>
-      <div class="service-card" style="border-color:rgba(212,168,67,0.4);">
-        <div class="service-icon">📢</div>
-        <div class="service-name">Google Ads / PPC Management</div>
-        <div class="service-desc">Get your business to the top of Google Search with targeted ad campaigns — call ads, local campaigns, and search ads. <strong style="color:var(--gold)">Starting ₹3,000</strong></div>
-      </div>
-    </div>
-  </div>
-</section>
+    <!-- Hero Section -->
+    <main class="container">
+        <section class="hero">
+            <span class="badge">MSME UDYAM-REGISTERED PROPRIETORSHIP</span>
+            <h1>19+ Years of Putting Indian <br>Businesses <em>On The Map</em></h1>
+            <p>From pioneering the original Google Maps India pilot programme in 2007 to deploying advanced AI-assisted virtual tours today. I build modern search visibility footprints that convert online views into physical foot traffic.</p>
+            <a href="https://wa.me/917799423794?text=Hi%20Sanjay,%20I'd%20like%20to%20discuss%20a%20360%20mapping%20strategy." class="btn" target="_blank">💬 Connect with Specialist</a>
+        </section>
 
-<!-- PRICING -->
-<section id="pricing">
-  <div class="container">
-    <div class="section-label">Packages</div>
-    <h2 class="section-title">Clear pricing. <em>Real results.</em></h2>
-    <div class="pricing-grid">
-
-      <!-- Essential -->
-      <div class="price-card">
-        <div class="price-name">Essential 360°</div>
-        <div class="price-amount">₹4,499 <span>one-time</span></div>
-        <ul class="price-features">
-          <li>Professional 360° shoot at your location</li>
-          <li>Edited & published LIVE on Google Maps</li>
-          <li>Up to 5 viewpoints</li>
-          <li>Basic GMB photo update</li>
-          <li>Free Google presence audit</li>
-        </ul>
-        <a href="https://razorpay.me/@SPDigitalJourney" target="_blank" class="price-cta">Pay ₹4,499 →</a>
-      </div>
-
-      <!-- Pro -->
-      <div class="price-card featured">
-        <div class="price-badge">Most Popular</div>
-        <div class="price-name">Pro 360°</div>
-        <div class="price-amount">₹6,999 <span>one-time</span></div>
-        <ul class="price-features">
-          <li>Professional 360° shoot at your location</li>
-          <li>Edited & published LIVE on Google Maps</li>
-          <li>Up to 12 viewpoints</li>
-          <li>Full GMB optimization</li>
-          <li>Review management setup</li>
-          <li>30-day performance check</li>
-          <li>Shareable tour link</li>
-          <li>Free Google presence audit</li>
-        </ul>
-        <a href="https://razorpay.me/@SPDigitalJourney" target="_blank" class="price-cta">Pay ₹6,999 →</a>
-      </div>
-
-      <!-- Growth Bundle -->
-      <div class="price-card">
-        <div class="price-badge" style="background:var(--navy-light);color:var(--gold);border:1px solid var(--gold);">Best Value</div>
-        <div class="price-name">Growth Bundle</div>
-        <div class="price-amount">₹9,999 <span>one-time</span></div>
-        <ul class="price-features">
-          <li>360° shoot — unlimited viewpoints</li>
-          <li>Published LIVE on Google Maps</li>
-          <li>Full GMB optimization + Local SEO setup</li>
-          <li>Review management</li>
-          <li>3-month GMB management + social media</li>
-          <li>Digital product/service catalogue</li>
-          <li>Monthly audit report + priority support</li>
-          <li>Complementary website included</li>
-          <li>Free re-shoot if needed</li>
-        </ul>
-        <a href="https://razorpay.me/@SPDigitalJourney" target="_blank" class="price-cta">Pay ₹9,999 →</a>
-      </div>
-
-      <!-- SEO Pack -->
-      <div class="price-card" style="grid-column: 1 / -1; max-width: 600px; margin: 0 auto; width:100%;">
-        <div class="price-badge" style="background:var(--navy-light);color:var(--gold);border:1px solid var(--gold);">Annual Plan</div>
-        <div class="price-name">SEO & AI Search Ranking Pack</div>
-        <div class="price-amount">₹9,999 <span>/ year</span></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;">
-          <ul class="price-features">
-            <li>Full GMB optimization + Local SEO</li>
-            <li>Review management</li>
-            <li>Weekly GMB posts (3–4x/week)</li>
-            <li>Social media integration</li>
-          </ul>
-          <ul class="price-features">
-            <li>Digital product/service catalogue</li>
-            <li>Monthly audit report</li>
-            <li>Priority support</li>
-            <li>Complementary website + Free re-shoot</li>
-          </ul>
-        </div>
-        <a href="https://razorpay.me/@SPDigitalJourney" target="_blank" class="price-cta" style="margin-top:0.5rem;">Pay ₹9,999 →</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section id="portfolio">
-  <div class="container">
-    <div class="portfolio-intro">
-      <div class="section-label">Portfolio</div>
-      <h2 class="section-title">Live work on <em>Google Maps</em></h2>
-      <p class="section-body">These are real 360° Street View projects published on Google Maps — live, searchable, and working for businesses every day.</p>
-    </div>
-    <div class="maps-grid">
-      <div class="map-item">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3885.2569734255203!2d77.56742510934707!3d13.146184087132003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae19eae464b011%3A0x30306a3c1cb5f1cc!2sWakefit%20Mattress%20and%20Furniture%20Yelahanka%20Exclusive%20Dealer%20Store!5e0!3m2!1sen!2sin!4v1778528329155!5m2!1sen!2sin" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Wakefit Yelahanka Google Maps"></iframe>
-        <div class="map-label">Wakefit Mattress & Furniture — Yelahanka</div>
-      </div>
-      <div class="map-item">
-        <iframe src="https://www.google.com/maps/embed?pb=!4v1778528396773!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ1Y3dWp5VUE.!2m2!1d13.14607793015062!2d77.56993388455679!3f295.7820223652858!4f2.4697536555478052!5f0.4000000000000002" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Street View Wakefit"></iframe>
-        <div class="map-label">360° Street View — Wakefit Yelahanka</div>
-      </div>
-      <div class="map-item">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3884.871823443205!2d77.52783270934759!3d13.170480687109931!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae21a656158621%3A0x24e9da38d43f91da!2sGuest%20Hub%20Boys%20PG!5e0!3m2!1sen!2sin!4v1778528440161!5m2!1sen!2sin" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Guest Hub Boys PG"></iframe>
-        <div class="map-label">Guest Hub Boys PG — Bengaluru</div>
-      </div>
-      <div class="map-item">
-        <iframe src="https://www.google.com/maps/embed?pb=!4v1778528517673!6m8!1m7!1sCAoSHENJQUJJaENLZWdkbDAxSGczTjU4ZkdzT1AzaDQ.!2m2!1d13.17050070887004!2d77.5304429577571!3f337.45810026054494!4f40.40931762033182!5f0.4000000000000002" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Street View Guest Hub"></iframe>
-        <div class="map-label">360° Street View — Guest Hub Boys PG</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BLOG -->
-<section id="blog">
-  <div class="container">
-    <div class="section-label">Insights</div>
-    <h2 class="section-title">Latest from the <em>Blog</em></h2>
-    <p class="section-body" style="max-width:560px;">Google Maps tips, GMB management guides, and local SEO insights — written from 15+ years in the Google ecosystem.</p>
-    <div class="blog-embed">
-      <div class="blog-header">
-        <div class="blog-header-title">SPDigitalJourney — Digital Visibility Blog</div>
-        <a href="https://spdigitaljourney.blogspot.com/" target="_blank" class="blog-link">Open full blog ↗</a>
-      </div>
-      <iframe
-        src="https://spdigitaljourney.blogspot.com/"
-        class="blog-iframe"
-        title="SPDigitalJourney Blog"
-        loading="lazy"
-        sandbox="allow-same-origin allow-scripts allow-popups">
-      </iframe>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section id="testimonials">
-  <div class="container">
-    <div class="section-label">Social Proof</div>
-    <h2 class="section-title">What people <em>say</em></h2>
-    <div class="testimonials-grid">
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">"The session helped us clearly understand what Google was showing about our business and what needed attention. Very practical and easy to follow."</p>
-        <div class="testimonial-author">Business Owner</div>
-        <div class="testimonial-role">Education Sector</div>
-      </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">"Instead of selling services, he explained things calmly and helped us decide our next steps ourselves."</p>
-        <div class="testimonial-author">Local Business Owner</div>
-        <div class="testimonial-role">Retail Sector</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- REACH -->
-<section id="reach">
-  <div class="container">
-    <div class="section-label">Our Reach</div>
-    <h2 class="section-title">Trusted across <em>India</em></h2>
-    <div class="reach-grid">
-      <div class="reach-card">
-        <div class="reach-num">2,000+</div>
-        <div class="reach-lbl">Businesses Audited & Served</div>
-      </div>
-      <div class="reach-card">
-        <div class="reach-num">5,000+</div>
-        <div class="reach-lbl">Individuals Trained & Guided</div>
-      </div>
-      <div class="reach-card">
-        <div class="reach-num">7+ States</div>
-        <div class="reach-lbl">100+ Cities across India</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LEAD CAPTURE -->
-<section id="lead" style="background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy-mid) 100%); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-  <div class="container">
-    <div style="max-width: 640px; margin: 0 auto; text-align: center;">
-      <div class="section-label">Free Audit — Limited Spots</div>
-      <h2 class="section-title" style="margin-bottom:0.75rem;">Get your free Google <em>visibility report</em></h2>
-      <p class="section-body" style="margin-bottom:2rem;">Fill in your details. Sanjay will personally audit your Google presence and WhatsApp you a clear, actionable report within 24 hours. No spam. No obligation.</p>
-      <div id="lead-form" style="background:var(--navy);border:1px solid var(--border);border-radius:14px;padding:2rem;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
-          <div>
-            <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;">Your Name *</label>
-            <input id="lf-name" type="text" placeholder="Sanjay Kumar" style="width:100%;background:var(--navy-mid);border:1px solid var(--border);color:var(--white);padding:0.7rem 1rem;border-radius:8px;font-size:0.9rem;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
-          </div>
-          <div>
-            <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;">WhatsApp Number *</label>
-            <input id="lf-phone" type="tel" placeholder="9876543210" style="width:100%;background:var(--navy-mid);border:1px solid var(--border);color:var(--white);padding:0.7rem 1rem;border-radius:8px;font-size:0.9rem;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
-          </div>
-        </div>
-        <div style="margin-bottom:1rem;">
-          <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;">Business Name</label>
-          <input id="lf-biz" type="text" placeholder="Your Business Name" style="width:100%;background:var(--navy-mid);border:1px solid var(--border);color:var(--white);padding:0.7rem 1rem;border-radius:8px;font-size:0.9rem;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
-          <div>
-            <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;">City</label>
-            <input id="lf-city" type="text" placeholder="Bengaluru" style="width:100%;background:var(--navy-mid);border:1px solid var(--border);color:var(--white);padding:0.7rem 1rem;border-radius:8px;font-size:0.9rem;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
-          </div>
-          <div>
-            <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;">Biggest Challenge</label>
-            <select id="lf-challenge" style="width:100%;background:var(--navy-mid);border:1px solid var(--border);color:var(--white);padding:0.7rem 1rem;border-radius:8px;font-size:0.9rem;font-family:inherit;outline:none;appearance:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
-              <option value="" style="background:var(--navy-mid);">Select your challenge</option>
-              <option value="Not showing on Google" style="background:var(--navy-mid);">Not showing on Google</option>
-              <option value="Low website traffic" style="background:var(--navy-mid);">Low website traffic</option>
-              <option value="Not getting calls or leads" style="background:var(--navy-mid);">Not getting calls / leads</option>
-              <option value="Bad or no reviews" style="background:var(--navy-mid);">Bad or no reviews</option>
-              <option value="No social media presence" style="background:var(--navy-mid);">No social media presence</option>
-              <option value="Just starting out" style="background:var(--navy-mid);">Just starting out</option>
-              <option value="Need a website" style="background:var(--navy-mid);">Need a website</option>
-              <option value="Need Google Ads" style="background:var(--navy-mid);">Need Google Ads / PPC</option>
-            </select>
-          </div>
-        </div>
-        <button onclick="submitLead()" style="width:100%;background:var(--gold);color:var(--navy);padding:0.9rem;border-radius:8px;font-weight:700;font-size:1rem;border:none;cursor:pointer;font-family:inherit;transition:background 0.2s;" onmouseover="this.style.background='var(--gold-light)'" onmouseout="this.style.background='var(--gold)'">
-          📩 Send My Free Audit Request
-        </button>
-        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.75rem;">No spam. Your info stays private. Sanjay will WhatsApp you within 24 hours.</p>
-      </div>
-      <div id="lead-success" style="display:none;background:rgba(46,204,113,0.1);border:1px solid rgba(46,204,113,0.3);border-radius:14px;padding:2.5rem;text-align:center;">
-        <div style="font-size:3rem;margin-bottom:1rem;">🎉</div>
-        <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:0.5rem;color:var(--green);">Request received!</h3>
-        <p style="color:var(--text-body);font-size:0.95rem;line-height:1.7;">Sanjay will personally WhatsApp you within 24 hours with your free audit report.</p>
-        <p style="margin-top:1rem;font-size:0.85rem;color:var(--text-muted);">You can also reach him directly: <a href="https://wa.me/917799423794" style="color:var(--gold);">+91 77994 23794</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-grid">
-      <div>
-        <div class="section-label">Get in Touch</div>
-        <h2 class="section-title">Let's grow your <em>Google presence</em></h2>
-        <p class="section-body">Book a free 30-minute audit or reach out directly. No pressure, no jargon — just clear, honest guidance.</p>
-        <div class="contact-info">
-          <div class="contact-item">
-            <div class="contact-item-icon">📞</div>
-            <div>
-              <div class="contact-item-label">WhatsApp / Phone</div>
-              <div class="contact-item-value"><a href="https://wa.me/917799423794">+91 77994 23794</a></div>
+        <!-- Stats Counter Component -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-num">2,000+</div>
+                <div class="stat-label">Properties Scanned</div>
             </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon">✉️</div>
-            <div>
-              <div class="contact-item-label">Email</div>
-              <div class="contact-item-value"><a href="mailto:rpsanjaypaul@gmail.com">rpsanjaypaul@gmail.com</a></div>
+            <div class="stat-card">
+                <div class="stat-num">7+</div>
+                <div class="stat-label">States Covered</div>
             </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon">📍</div>
-            <div>
-              <div class="contact-item-label">Address</div>
-              <div class="contact-item-value">#155, 1st Cross, Soldevanahalli, Bengaluru – 560107</div>
+            <div class="stat-card">
+                <div class="stat-num">100+</div>
+                <div class="stat-label">Cities Mapped</div>
             </div>
-          </div>
+            <div class="stat-card">
+                <div class="stat-num">72 Hr</div>
+                <div class="stat-label">Shoot-To-Live Turnaround</div>
+            </div>
         </div>
-        <div class="social-links">
-          <a href="https://www.youtube.com/@spdigitaljourney" target="_blank" class="social-link">▶ YouTube</a>
-          <a href="https://www.instagram.com/spdigital.j/" target="_blank" class="social-link">📷 Instagram</a>
-          <a href="https://www.linkedin.com/company/spdigitaljourney" target="_blank" class="social-link">in LinkedIn</a>
-          <a href="https://www.facebook.com/spdigitaljourney" target="_blank" class="social-link">f Facebook</a>
-          <a href="https://x.com/spdigitaljourne" target="_blank" class="social-link">𝕏 Twitter</a>
-          <a href="https://share.google/BpV59kNQNvIsql2vg" target="_blank" class="social-link">🗺️ Google Profile</a>
+
+        <!-- Professional Journey Timeline -->
+        <section id="experience">
+            <h2 class="section-title">The Professional Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="time-period">2007</div>
+                    <div class="time-title">Google Maps India — Hyderabad Division Pilot</div>
+                    <div class="time-desc">Executed foundational ground-floor initiatives during the core paper-to-digital transition phase. Managed specialized road mapping, extensive highway mapping structures, and primitive Street View navigation data configurations.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-period">2007 – 2023</div>
+                    <div class="time-title">Street View Photographer & Mapping Consultant</div>
+                    <div class="time-desc">Captured and deployed Google Preferred ecosystem media assets for thousands of commercial enterprises. Maintained high-fidelity verification data while implementing immersive virtual tours across multi-state sectors.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-period">Present Day</div>
+                    <div class="time-title">AI-Assisted Operations & Direct Specialist Support</div>
+                    <div class="time-desc">Evolved workflows to integrate real-time automated mapping system diagnostics, custom health evaluations, and lightning-fast optimization reports. Bypassing old-school agency frameworks for agile, direct deployment.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Framework Block -->
+        <section id="system">
+            <div class="system-box">
+                <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;">The Google Maps Domination System™</h3>
+                <p style="color: var(--text-muted);">A bulletproof framework forged through 16+ years of specialized field-experience to turn your local map presence into a high-powered client acquisition machine.</p>
+                
+                <div class="system-grid">
+                    <div class="system-card">
+                        <h4><span>📸</span> Google Preferred Media</h4>
+                        <p>Ultra-sharp HDR panoramic data sets constructed to display premium showroom layouts natively, instantly lifting client-side booking confidence.</p>
+                    </div>
+                    <div class="system-card">
+                        <h4><span>📍</span> Search Authority Engineering</h4>
+                        <p>Aligning structural coordinate metadata with optimized verification standards to boost profile ranking indexes far above regional competitors.</p>
+                    </div>
+                    <div class="system-card">
+                        <h4><span>⚡</span> Real-Time AI Diagnostics</h4>
+                        <p>Constant, automated security and optimization health diagnostics keeping your listing entirely safe, highly stable, and dynamically optimized.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Ecosystem Layout -->
+        <section id="brands" class="brands-box">
+            <h2 class="section-title" style="margin-bottom: 1rem;">Trusted Legacy Execution</h2>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem;">Delivering verified visibility assets to leading brands across distinct enterprise verticals.</p>
+            <div class="brands-wrap">
+                <span class="brand-tag">Tanishq Jewellery</span>
+                <span class="brand-tag">Mahindra</span>
+                <span class="brand-tag">Vespa</span>
+                <span class="brand-tag">Wakefit</span>
+                <span class="brand-tag">Nayara Petroleum</span>
+                <span class="brand-tag">Continental Tyres</span>
+                <span class="brand-tag">Yokohama</span>
+                <span class="brand-tag">Aprilia Scooters</span>
+                <span class="brand-tag">TVS Motors</span>
+            </div>
+        </section>
+
+        <!-- Action Target Area -->
+        <section class="cta-section">
+            <h2>Ready to Dominate Your Local Market?</h2>
+            <p>Skip complex agency loops. Deal directly with an original Google Maps framework pioneer. Let's make your location impossible to miss.</p>
+            <a href="https://wa.me/917799423794?text=Hi%20Sanjay,%20I'd%20like%20to%20get%20a%20pricing%20quote%20for%20my%20business%20listing." class="btn" target="_blank">💬 WhatsApp Direct Quote Request</a>
+            <div style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+                <span>Direct Hot-line: <strong>+91 7799423794</strong></span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footnotes Footer Area -->
+    <footer>
+        <div class="container">
+            <p style="margin-bottom: 1rem;">&copy; 2026 SPDigitalJourney · Bengaluru, India. All Rights Reserved.</p>
+            <p style="max-width: 800px; margin: 0 auto; line-height: 1.4; color: #64748b;">
+                Sanjay Paul is an independent, MSME-registered enterprise solutions provider. "Google Maps", "Google Street View", and associated properties remain registered trademarks of Google LLC. This portfolio project is not managed, maintained, or endorsed by Google LLC. Visual proof samples available at <a href="https://spdigitaljourney.github.io/360-portfolio.html" target="_blank">spdigitaljourney.github.io/360-portfolio.html</a>.
+            </p>
         </div>
-      </div>
-      <div class="cta-box">
-        <h3>Book Your Free Audit</h3>
-        <p>Get a clear, no-fluff audit of your Google Business Profile. I'll show you exactly what's hurting your visibility — and how to fix it. Free. No obligation.</p>
-        <div class="cta-actions">
-          <a href="https://calendar.app.google/SoNVWrpURBiTUoKz5" target="_blank" class="cta-btn cta-btn-book">📅 Book Free 30-Min Audit</a>
-          <a href="https://wa.me/917799423794?text=Hi%20Sanjay!%20I%20visited%20SPDigiTal%20and%20would%20like%20to%20book%20a%20free%20audit." target="_blank" class="cta-btn cta-btn-wa">💬 Chat on WhatsApp</a>
-          <a href="https://share.google/BpV59kNQNvIsql2vg" target="_blank" class="cta-btn" style="background:transparent;border:1px solid rgba(255,255,255,0.2);color:var(--text-body);">🗺️ View Google Business Profile</a>
-          <a href="https://razorpay.me/@SPDigitalJourney" target="_blank" class="cta-btn cta-btn-pay">💳 Pay Now via Razorpay</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">SPDigi<span>Tal</span></div>
-  <div class="footer-tagline">Bridging Businesses & Google Since 2007 · SPDigitalJourney</div>
-  <div class="footer-msme">MSME: UDYAM-KR-02-0117946 · Proprietor: Sanjay Paul · Bengaluru, Karnataka</div>
-  <div class="footer-copy">© 2025 SPDigitalJourney. All rights reserved.</div>
-</footer>
-
-<!-- FLOATING WHATSAPP BUTTON -->
-<a href="https://wa.me/917799423794?text=Hi%20Sanjay!%20I%20visited%20SPDigiTal%20and%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" id="wa-float" title="Chat on WhatsApp" aria-label="Chat with Sanjay on WhatsApp">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  <span id="wa-label">Chat with Sanjay</span>
-</a>
-
-<style>
-#wa-float {
-  position: fixed; bottom: 24px; right: 24px; z-index: 999;
-  display: flex; align-items: center; gap: 10px;
-  background: #25d366; color: white;
-  padding: 0.75rem 1.25rem 0.75rem 1rem;
-  border-radius: 100px;
-  text-decoration: none; font-family: 'DM Sans', sans-serif;
-  font-weight: 600; font-size: 0.9rem;
-  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
-  transition: all 0.3s;
-  animation: wa-bounce 3s ease-in-out infinite;
-}
-#wa-float:hover {
-  background: #1ebe5b;
-  transform: scale(1.05) translateY(-2px);
-  box-shadow: 0 8px 30px rgba(37,211,102,0.5);
-  animation: none;
-}
-@keyframes wa-bounce {
-  0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)}
-}
-@media(max-width:480px){
-  #wa-label { display: none; }
-  #wa-float { padding: 0.85rem; border-radius: 50%; }
-}
-</style>
-
-<script>
-function submitLead() {
-  var name = document.getElementById('lf-name').value.trim();
-  var phone = document.getElementById('lf-phone').value.trim();
-  var biz = document.getElementById('lf-biz').value.trim();
-  var city = document.getElementById('lf-city').value.trim();
-  var challenge = document.getElementById('lf-challenge').value;
-
-  if (!name) { alert('Please enter your name.'); return; }
-  if (!phone || phone.length < 10) { alert('Please enter a valid WhatsApp number.'); return; }
-
-  var msg = encodeURIComponent(
-    'Hi Sanjay! 👋 Free Audit Request from SPDigiTal:\n\n' +
-    '👤 Name: ' + name + '\n' +
-    '📞 WhatsApp: ' + phone + '\n' +
-    (biz ? '🏢 Business: ' + biz + '\n' : '') +
-    (city ? '📍 City: ' + city + '\n' : '') +
-    (challenge ? '🎯 Challenge: ' + challenge + '\n' : '') +
-    '\nPlease send me a free audit report!'
-  );
-
-  window.open('https://wa.me/917799423794?text=' + msg, '_blank');
-  document.getElementById('lead-form').style.display = 'none';
-  document.getElementById('lead-success').style.display = 'block';
-}
-</script>
+    </footer>
 
 </body>
 </html>
