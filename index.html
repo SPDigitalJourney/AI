@@ -3,457 +3,181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sanjay Paul | Immersive Mapping Pioneer & Local Growth Strategist</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>TheLocalSignal | Dominate Your Local Maps</title>
     <style>
         :root {
-            --bg-primary: #0f172a;
-            --bg-secondary: #1e293b;
-            --accent: #38bdf8;
-            --accent-hover: #7dd3fc;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: #334155;
+            --bg-beige: #F5F2EB;
+            --text-dark: #1A2530;
+            --accent-teal: #00A896;
+            --accent-copper: #B87333;
+            --card-white: #FFFFFF;
         }
 
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-main);
+            background-color: var(--bg-beige);
+            color: var(--text-dark);
             line-height: 1.6;
         }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Header / Nav */
         header {
-            background-color: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(8px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid var(--border);
-        }
-
-        nav {
+            padding: 2rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 0;
+            background: rgba(245, 242, 235, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .logo {
+            font-size: 1.5rem;
             font-weight: 700;
-            font-size: 1.25rem;
-            color: var(--text-main);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+            color: var(--text-dark);
+            letter-spacing: 1px;
         }
 
         .logo span {
-            color: var(--accent);
+            color: var(--accent-teal);
         }
 
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            margin-left: 2rem;
-            transition: color 0.3s;
-            font-size: 0.95rem;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        /* Hero Section */
         .hero {
-            padding: 6rem 0 4rem;
+            padding: 5rem 5%;
             text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
-        .badge {
-            background-color: rgba(56, 189, 248, 0.1);
-            color: var(--accent);
-            padding: 0.5rem 1.2rem;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            display: inline-block;
+        .hero h1 {
+            font-size: 3rem;
             margin-bottom: 1.5rem;
-            border: 1px solid rgba(56, 189, 248, 0.2);
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-            letter-spacing: -0.02em;
-        }
-
-        h1 em {
-            font-style: normal;
-            color: var(--accent);
+            color: var(--text-dark);
         }
 
         .hero p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 800px;
-            margin: 0 auto 2.5rem;
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: #4A5568;
         }
 
-        .btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: var(--bg-primary);
+        .btn-cta {
+            background-color: var(--accent-teal);
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
             font-weight: 600;
-            padding: 0.8rem 2rem;
-            border-radius: 8px;
             text-decoration: none;
-            transition: background-color 0.3s, transform 0.2s;
+            border-radius: 50px;
+            box-shadow: 0 4px 14px rgba(0, 168, 150, 0.3);
+            transition: transform 0.2s, background-color 0.2s;
+            display: inline-block;
         }
 
-        .btn:hover {
-            background-color: var(--accent-hover);
+        .btn-cta:hover {
             transform: translateY(-2px);
+            background-color: #008F80;
         }
 
-        /* Stats Grid */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin: 4rem 0;
+        .services {
+            padding: 5rem 5%;
+            background-color: rgba(0, 0, 0, 0.02);
         }
 
-        .stat-card {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border);
-            padding: 2rem;
-            border-radius: 12px;
+        .services h2 {
             text-align: center;
-        }
-
-        .stat-num {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        /* Section Global */
-        section {
-            padding: 5rem 0;
-            border-top: 1px solid var(--border);
-        }
-
-        .section-title {
-            font-size: 2rem;
-            margin-bottom: 3rem;
-            text-align: center;
-        }
-
-        /* Timeline / Timeline Elements */
-        .timeline {
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .timeline-item {
-            padding-left: 2.5rem;
-            position: relative;
+            font-size: 2.25rem;
             margin-bottom: 3rem;
         }
 
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0.5rem;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background-color: var(--accent);
-            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
-        }
-
-        .timeline-item::after {
-            content: '';
-            position: absolute;
-            left: 5px;
-            top: 1.5rem;
-            width: 2px;
-            height: calc(100% + 1.5rem);
-            background-color: var(--border);
-        }
-
-        .timeline-item:last-child::after {
-            display: none;
-        }
-
-        .time-period {
-            font-size: 0.9rem;
-            color: var(--accent);
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-        }
-
-        .time-title {
-            font-size: 1.35rem;
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-        }
-
-        .time-desc {
-            color: var(--text-muted);
-        }
-
-        /* System Block */
-        .system-box {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid var(--accent);
-            border-radius: 16px;
-            padding: 3rem;
-            margin: 2rem 0;
-        }
-
-        .system-grid {
+        .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
-            margin-top: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
-        .system-card h4 {
-            font-size: 1.15rem;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+        .card {
+            background: var(--card-white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent-copper);
+            transition: transform 0.3s;
         }
 
-        .system-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
+        .card:hover {
+            transform: translateY(-5px);
         }
 
-        /* Brands Marquee style */
-        .brands-box {
-            text-align: center;
-        }
-
-        .brands-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .brand-tag {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border);
-            padding: 0.6rem 1.5rem;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            color: var(--text-main);
-        }
-
-        /* CTA Section */
-        .cta-section {
-            background-color: var(--bg-secondary);
-            text-align: center;
-            padding: 5rem 2rem;
-            border-radius: 16px;
-            margin-bottom: 5rem;
-            border: 1px solid var(--border);
-        }
-
-        .cta-section h2 {
-            font-size: 2.25rem;
+        .card h3 {
             margin-bottom: 1rem;
-        }
-
-        .cta-section p {
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto 2rem;
+            font-size: 1.4rem;
+            color: var(--text-dark);
         }
 
         footer {
+            background-color: var(--text-dark);
+            color: var(--bg-beige);
             text-align: center;
-            padding: 3rem 0;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            border-top: 1px solid var(--border);
+            padding: 3rem 5%;
+            margin-top: 5rem;
         }
 
-        footer a {
-            color: var(--accent);
-            text-decoration: none;
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.8;
         }
 
-        /* Responsive Breakpoints */
         @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
-            .nav-links { display: none; }
-            .system-box { padding: 1.5rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navigation Header -->
     <header>
-        <div class="container">
-            <nav>
-                <a href="#" class="logo">Sanjay<span>Paul</span></a>
-                <div class="nav-links">
-                    <a href="#experience">Track Record</a>
-                    <a href="#system">The System</a>
-                    <a href="#brands">Brands</a>
-                    <a href="https://spdigitaljourney.github.io/360-portfolio.html" target="_blank">Live Tours ↗</a>
-                </div>
-            </nav>
-        </div>
+        <div class="logo">THE LOCAL <span>SIGNAL</span></div>
     </header>
 
-    <!-- Hero Section -->
-    <main class="container">
-        <section class="hero">
-            <span class="badge">MSME UDYAM-REGISTERED PROPRIETORSHIP</span>
-            <h1>19+ Years of Putting Indian <br>Businesses <em>On The Map</em></h1>
-            <p>From pioneering the original Google Maps India pilot programme in 2007 to deploying advanced AI-assisted virtual tours today. I build modern search visibility footprints that convert online views into physical foot traffic.</p>
-            <a href="https://wa.me/917799423794?text=Hi%20Sanjay,%20I'd%20like%20to%20discuss%20a%20360%20mapping%20strategy." class="btn" target="_blank">💬 Connect with Specialist</a>
-        </section>
+    <section class="hero">
+        <h1>Dominate Your Local Market & Stop Being a Hidden Gem</h1>
+        <p>We beam your business straight to page 1 of Google Maps, automate your 5-star customer reviews, and build ultra-fast websites designed to turn clicks into foot traffic.</p>
+        <a href="https://wa.me/917799423794?text=Hi%20TheLocalSignal,%20I%27d%20like%20to%20get%20a%20free%20Google%20Business%20Profile%20audit%20for%20my%20business." class="btn-cta" target="_blank">Get Your Free Local Audit</a>
+    </section>
 
-        <!-- Stats Counter Component -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-num">2,000+</div>
-                <div class="stat-label">Properties Scanned</div>
+    <section class="services">
+        <h2>Our Growth Stack for Local Businesses</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Google Profile Optimization</h3>
+                <p>Rank higher in the 3-Map Pack where 44% of all local clicks happen. Get found instantly by nearby clients.</p>
             </div>
-            <div class="stat-card">
-                <div class="stat-num">7+</div>
-                <div class="stat-label">States Covered</div>
+            <div class="card">
+                <h3>360° Virtual Views</h3>
+                <p>Let customers walk right through your storefront straight from Google Maps with gorgeous virtual tours.</p>
             </div>
-            <div class="stat-card">
-                <div class="stat-num">100+</div>
-                <div class="stat-label">Cities Mapped</div>
+            <div class="card">
+                <h3>Review Trust Systems</h3>
+                <p>Safely automate your customer review generation. Skyrocket your 5-star validation overnight.</p>
             </div>
-            <div class="stat-card">
-                <div class="stat-num">72 Hr</div>
-                <div class="stat-label">Shoot-To-Live Turnaround</div>
+            <div class="card">
+                <h3>One-Page Sites</h3>
+                <p>Lightning-fast, mobile-friendly landing pages stripped of fluff and engineered strictly for booking leads.</p>
             </div>
         </div>
+    </section>
 
-        <!-- Professional Journey Timeline -->
-        <section id="experience">
-            <h2 class="section-title">The Professional Journey</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="time-period">2007</div>
-                    <div class="time-title">Google Maps India — Hyderabad Division Pilot</div>
-                    <div class="time-desc">Executed foundational ground-floor initiatives during the core paper-to-digital transition phase. Managed specialized road mapping, extensive highway mapping structures, and primitive Street View navigation data configurations.</div>
-                </div>
-                <div class="timeline-item">
-                    <div class="time-period">2007 – 2023</div>
-                    <div class="time-title">Street View Photographer & Mapping Consultant</div>
-                    <div class="time-desc">Captured and deployed Google Preferred ecosystem media assets for thousands of commercial enterprises. Maintained high-fidelity verification data while implementing immersive virtual tours across multi-state sectors.</div>
-                </div>
-                <div class="timeline-item">
-                    <div class="time-period">Present Day</div>
-                    <div class="time-title">AI-Assisted Operations & Direct Specialist Support</div>
-                    <div class="time-desc">Evolved workflows to integrate real-time automated mapping system diagnostics, custom health evaluations, and lightning-fast optimization reports. Bypassing old-school agency frameworks for agile, direct deployment.</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Product Framework Block -->
-        <section id="system">
-            <div class="system-box">
-                <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;">The Google Maps Domination System™</h3>
-                <p style="color: var(--text-muted);">A bulletproof framework forged through 16+ years of specialized field-experience to turn your local map presence into a high-powered client acquisition machine.</p>
-                
-                <div class="system-grid">
-                    <div class="system-card">
-                        <h4><span>📸</span> Google Preferred Media</h4>
-                        <p>Ultra-sharp HDR panoramic data sets constructed to display premium showroom layouts natively, instantly lifting client-side booking confidence.</p>
-                    </div>
-                    <div class="system-card">
-                        <h4><span>📍</span> Search Authority Engineering</h4>
-                        <p>Aligning structural coordinate metadata with optimized verification standards to boost profile ranking indexes far above regional competitors.</p>
-                    </div>
-                    <div class="system-card">
-                        <h4><span>⚡</span> Real-Time AI Diagnostics</h4>
-                        <p>Constant, automated security and optimization health diagnostics keeping your listing entirely safe, highly stable, and dynamically optimized.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Client Ecosystem Layout -->
-        <section id="brands" class="brands-box">
-            <h2 class="section-title" style="margin-bottom: 1rem;">Trusted Legacy Execution</h2>
-            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem;">Delivering verified visibility assets to leading brands across distinct enterprise verticals.</p>
-            <div class="brands-wrap">
-                <span class="brand-tag">Tanishq Jewellery</span>
-                <span class="brand-tag">Mahindra</span>
-                <span class="brand-tag">Vespa</span>
-                <span class="brand-tag">Wakefit</span>
-                <span class="brand-tag">Nayara Petroleum</span>
-                <span class="brand-tag">Continental Tyres</span>
-                <span class="brand-tag">Yokohama</span>
-                <span class="brand-tag">Aprilia Scooters</span>
-                <span class="brand-tag">TVS Motors</span>
-            </div>
-        </section>
-
-        <!-- Action Target Area -->
-        <section class="cta-section">
-            <h2>Ready to Dominate Your Local Market?</h2>
-            <p>Skip complex agency loops. Deal directly with an original Google Maps framework pioneer. Let's make your location impossible to miss.</p>
-            <a href="https://wa.me/917799423794?text=Hi%20Sanjay,%20I'd%20like%20to%20get%20a%20pricing%20quote%20for%20my%20business%20listing." class="btn" target="_blank">💬 WhatsApp Direct Quote Request</a>
-            <div style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
-                <span>Direct Hot-line: <strong>+91 7799423794</strong></span>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footnotes Footer Area -->
     <footer>
-        <div class="container">
-            <p style="margin-bottom: 1rem;">&copy; 2026 SPDigitalJourney · Bengaluru, India. All Rights Reserved.</p>
-            <p style="max-width: 800px; margin: 0 auto; line-height: 1.4; color: #64748b;">
-                Sanjay Paul is an independent, MSME-registered enterprise solutions provider. "Google Maps", "Google Street View", and associated properties remain registered trademarks of Google LLC. This portfolio project is not managed, maintained, or endorsed by Google LLC. Visual proof samples available at <a href="https://spdigitaljourney.github.io/360-portfolio.html" target="_blank">spdigitaljourney.github.io/360-portfolio.html</a>.
-            </p>
-        </div>
+        <p>&copy; 2026 TheLocalSignal. All Rights Reserved.</p>
     </footer>
 
 </body>
